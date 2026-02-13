@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hardeep ❤️ Sukhdeep</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            text-align: center;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: white;
+            margin: 40px auto;
+            padding: 40px;
+            max-width: 900px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #e6005c;
+        }
+
+        h2 {
+            color: #cc0052;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .counter {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #e6005c;
+        }
+
+        .gallery {
+            margin-top: 40px;
+        }
+
+        .gallery img {
+            width: 250px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .placeholder {
+            width: 250px;
+            height: 300px;
+            display: inline-block;
+            margin: 10px;
+            border-radius: 15px;
+            background-color: #ffe6f0;
+            line-height: 300px;
+            font-weight: bold;
+            color: #cc0052;
+        }
+
+        button {
+            background-color: #e6005c;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        button:hover {
+            background-color: #cc0052;
+        }
+
+        .hidden {
+            display: none;
+            margin-top: 30px;
+            font-weight: bold;
+            color: #d63384;
+            font-size: 20px;
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 20px;
+            animation: float 8s linear infinite;
+            color: rgba(255,255,255,0.8);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 🎵 Background Music (Paste your MP3 link later) -->
+<audio autoplay loop>
+    <source src="PASTE_YOUR_MP3_LINK_HERE" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <h1>Happy Valentine’s Day Mere Hardeep ❤️</h1>
+
+    <p>
+        2022 ch Instagram te ek simple "hi" naal start hoyi sadi kahani,
+        par aj eh kahani meri zindagi da sab ton beautiful hissa ban chuki aa.
+    </p>
+
+    <p>
+        Hardeep, tusi mera sukoon ho, mera safe place ho,
+        te meri har dua da jawab ho.
+    </p>
+
+    <p>
+        Jado tusi mere naal hunde ho,
+        duniya hor vi sohni lagdi aa.
+        Main har janam ch tuhanu hi choose karungi.
+        Tusi mera pyaar ho. Tusi mera ghar ho.
+    </p>
+
+    <div class="counter">
+        Since 2022, we have loved each other for:<br>
+        <span id="timeTogether"></span>
+    </div>
+
+    <div class="gallery">
+        <h2>Our Beautiful Memories 📸</h2>
+
+        <!-- Replace these placeholders with your photos later -->
+        <div class="placeholder">Photo 1</div>
+        <div class="placeholder">Photo 2</div>
+        <div class="placeholder">Photo 3</div>
+
+        <!-- Example when ready:
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        -->
+    </div>
+
+    <button onclick="showSurprise()">Click for Final Surprise ❤️</button>
+
+    <div id="surprise" class="hidden">
+        Hardeep…  
+        Main tuhanu bohot zyada pyaar kardi aa.  
+        Forever tuhadi hi rahungi.  
+        — Tuhadi Sukhdeep Kaur ❤️
+    </div>
+
+</div>
+
+<script>
+    function showSurprise() {
+        document.getElementById("surprise").style.display = "block";
+    }
+
+    // Love Counter
+    const startDate = new Date("January 1, 2022").getTime();
+    const now = new Date().getTime();
+    const difference = now - startDate;
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const years = Math.floor(days / 365);
+    const remainingDays = days % 365;
+
+    document.getElementById("timeTogether").innerHTML =
+        years + " years and " + remainingDays + " days ❤️";
+
+    // Floating hearts
+    setInterval(function() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 8000);
+    }, 500);
+</script>
+
+</body>
+</html>
